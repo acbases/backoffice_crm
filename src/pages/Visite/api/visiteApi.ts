@@ -110,6 +110,19 @@ export async function updateVisite(
   return data;
 }
 
+// Transfère une visite (et tous ses rapports) vers un autre client
+export async function changeClientVisite(
+  id: number,
+  idclient: number,
+  matriculeModif: string
+) {
+  const { data } = await api.put<VisiteItem>(`/visite/${id}/client`, {
+    idclient,
+    matricule_modif: matriculeModif,
+  });
+  return data;
+}
+
 export async function deleteVisite(id: number) {
   const { data } = await api.post<VisiteItem>(`/visite/${id}/delete`);
   return data;

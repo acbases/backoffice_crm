@@ -16,7 +16,9 @@ import { getCategorieVisites, type CategorieVisiteItem } from "../api/categorieV
 import { getVisiteByIdUser } from "../api/visiteApi";
 import { getZones } from "@/pages/Clients/api/zoneApi";
 import { getQuartiers } from "@/pages/Clients/api/quartierApi";
-import { File, SquareArrowOutUpRight, Trash2 } from "lucide-react";
+import { File, Pencil, SquareArrowOutUpRight, Trash2 } from "lucide-react";
+import ChangeClientVisiteModal from "../components/ChangeClientVisiteModal";
+import type { VisiteItem } from "../api/visiteApi";
 
 import { exportVisitesToExcel } from "../utils/ExportVisitesToExcel";
 
@@ -31,6 +33,7 @@ function ListeVisite() {
     const [, setIsModalOpen] = useState(false);
     const [, setSelectedId] = useState<string | null>(null);
     const [exporting, setExporting] = useState(false);
+    const [visiteToChangeClient, setVisiteToChangeClient] = useState<VisiteItem | null>(null);
 
     const { user, isAdmin } = useCurrentUser();
 
@@ -428,7 +431,7 @@ function ListeVisite() {
                         <col className="w-[11%]" />
                         <col className="w-[9%]" />
                         <col className="w-[9%]" />
-                        {isAdmin ? <col className="w-[5%]" /> : null}
+                        {isAdmin ? <col className="w-[7%]" /> : null}
                     </colgroup>
                     <thead className="py-4">
                         <tr className="border-b border-gray-200 text-left text-xs font-medium text-gray-500 ">
@@ -531,7 +534,14 @@ function ListeVisite() {
                                 </td>
 
                                 {isAdmin ? (
-                                    <td className="px-1 py-3">
+                                    <td className="px-1 py-3 whitespace-nowrap">
+                                        <button
+                                            onClick={() => setVisiteToChangeClient(visite)}
+                                            className="p-2 text-blue-600 rounded-md hover:bg-blue-100 transition"
+                                            title="Changer le client"
+                                        >
+                                            <Pencil size={18} />
+                                        </button>
                                         <button
                                             onClick={() => handleDelete(visite.id)}
                                             className="p-2 text-red-600 rounded-md hover:bg-red-100 transition"
@@ -576,6 +586,21 @@ function ListeVisite() {
                             </div>
                         </motion.div>
                     </>
+                )}
+            </AnimatePresence>
+
+            {/* Modal changement de client */}
+            <AnimatePresence>
+                {visiteToChangeClient && (
+                    <ChangeClientVisiteModal
+                        visite={visiteToChangeClient}
+                        clients={clientsOptions}
+                        onClose={() => setVisiteToChangeClient(null)}
+                        onSuccess={async () => {
+                            setVisiteToChangeClient(null);
+                            await loadVisite();
+                        }}
+                    />
                 )}
             </AnimatePresence>
 
