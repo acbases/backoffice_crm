@@ -115,6 +115,7 @@ export default function ListeClient() {
   const quartierFilter = searchParams.get("quartier") ?? "";
   const categorieFilter = searchParams.get("categorie") ?? "";
   const nomFilter = searchParams.get("nom") ?? "";
+  const idFilter = searchParams.get("id") ?? "";
   
   const updateFilter = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams);
@@ -168,9 +169,16 @@ export default function ListeClient() {
         }
       }
 
+      if (idFilter) {
+        const regex = new RegExp(idFilter.trim().split(/\s+/).join(".*"), "i");
+        if (!regex.test(normalizeText(client.id?.toString()))) {
+          return false;
+        }
+      }
+
       return true;
     });
-  }, [agenceFilter, categorieFilter, clients, qrCodeFilter, quartierFilter, zoneFilter, nomFilter]);
+  }, [agenceFilter, categorieFilter, clients, qrCodeFilter, quartierFilter, zoneFilter, nomFilter, idFilter]);
 
   // qr code counts and open qr code 
   const withQrCodeCount = useMemo(
@@ -309,6 +317,10 @@ export default function ListeClient() {
           setNomFilter={(value) =>
             updateFilter("nom", value)
           }
+          idFilter={idFilter}
+          setIdFilter={(value) =>
+            updateFilter("id", value)
+          }
 
           agenceOptions={agenceOptions}
           zoneOptions={zoneOptions}
@@ -326,6 +338,7 @@ export default function ListeClient() {
           <thead>
             <tr className="border-b border-gray-200 text-left text-xs font-medium text-gray-500">
               <th className=" px-2 py-3"></th>
+              <th className=" px-2 py-3">ID</th>
               <th className=" px-2 py-3">Nom</th>
               <th className=" px-2 py-3">Agence</th>
               <th className=" px-2 py-3">Zone</th>
@@ -377,6 +390,7 @@ export default function ListeClient() {
                     </button>
 
                   </td>
+                  <td className="px-2 py-3 font-medium text-gray-900">{client.id}</td>
                   <td className="px-2 py-3 font-medium text-gray-900">{client.nom}</td>
                   <td className="px-2 py-3 text-gray-500">{client.agence?.intitule ?? "—"}</td>
                   <td className="px-2 py-3 text-gray-500">{client.zone ?? "—"}</td>

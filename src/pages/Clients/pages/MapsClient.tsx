@@ -70,6 +70,7 @@ export default function MapsClient() {
     const quartier = searchParams.get("quartier") ?? "";
     const categorie = searchParams.get("categorie") ?? "";
     const nom = searchParams.get("nom") ?? "";
+    const idFilter = searchParams.get("id") ?? "";
     const qrcode = searchParams.get("qrcode") ?? "all"; // "all" | "with" | "without"
 
     const normalizeText = (v: string | null | undefined) =>
@@ -90,9 +91,13 @@ export default function MapsClient() {
                 const regex = new RegExp(nom.trim().split(/\s+/).join(".*"), "i");
                 if (!regex.test(normalizeText(client.nom))) return false;
             }
+            if (idFilter) {
+                const regex = new RegExp(idFilter.trim().split(/\s+/).join(".*"), "i");    
+                if (!regex.test(normalizeText(client.id?.toString()))) return false;
+            }
             return true;
         });
-    }, [clients, agence, zone, quartier, categorie, nom, qrcode]);
+    }, [clients, agence, zone, quartier, categorie, nom, qrcode, idFilter]);
 
     const { isLoaded } = useJsApiLoader(googleMapsConfig);
 
@@ -130,6 +135,9 @@ export default function MapsClient() {
 
                     nomFilter={nom}
                     setNomFilter={(value) => updateFilter("nom", value)}
+
+                    idFilter={idFilter}
+                    setIdFilter={(value) => updateFilter("id", value)}
 
                     agenceOptions={agenceOptions}
                     zoneOptions={zoneOptions}

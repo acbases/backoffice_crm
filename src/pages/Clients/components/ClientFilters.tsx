@@ -23,6 +23,9 @@ type ClientFiltersProps = {
   nomFilter: FilterValue;
   setNomFilter: (value: FilterValue) => void;
 
+  idFilter: FilterValue;
+  setIdFilter: (value: FilterValue) => void;
+
   qrCodeFilter: FilterValue;
   setQrCodeFilter: (value: FilterValue) => void;
   totalCount: number;
@@ -78,6 +81,8 @@ export default function ClientFilters({
   setCategorieFilter,
   nomFilter,
   setNomFilter,
+  idFilter,
+  setIdFilter,
   agenceOptions,
   zoneOptions,
   quartierOptions,
@@ -88,6 +93,18 @@ export default function ClientFilters({
 }: ClientFiltersProps) {
   return (
     <div className="flex gap-2">
+
+      <label className="flex flex-col gap-1.5 text-sm text-gray-600" htmlFor="id-filter">
+        <span className="font-medium text-gray-700">ID</span>
+        <input
+          id="id-filter"
+          type="number"
+          value={idFilter}
+          onChange={(e) => setIdFilter(e.target.value)}
+          placeholder="Rechercher par id..."
+          className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        />
+      </label>
       
       <label className="flex flex-col gap-1.5 text-sm text-gray-600" htmlFor="nom-filter">
         <span className="font-medium text-gray-700">Nom</span>
